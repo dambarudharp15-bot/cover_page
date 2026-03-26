@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For My Queen 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Dancing+Script:wght@400;600;700&family=Lora:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rose: #ff6b9d;
+    --blush: #ffb3cc;
+    --deep: #c0005a;
+    --gold: #f9c74f;
+    --lavender: #c77dff;
+    --cream: #fff5f8;
+    --night: #1a0a14;
+    --pink-glow: rgba(255,107,157,0.3);
+  }
+
+  html, body { height: 100%; overflow: hidden; font-family: 'Lora', serif; }
+
+  /* ─── STARS BACKGROUND ─── */
+  #starfield {
+    position: fixed; inset: 0; z-index: 0;
+    background: radial-gradient(ellipse at 20% 50%, #2d0036 0%, #0d001a 60%, #000510 100%);
+    overflow: hidden;
+  }
+  .star {
+    position: absolute; border-radius: 50%;
+    background: #fff; animation: twinkle var(--d) ease-in-out infinite;
+  }
+  @keyframes twinkle {
+    0%,100% { opacity: 0.2; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.5); }
+  }
+
+  /* ─── PETALS ─── */
+  .petal {
+    position: fixed; top: -40px; font-size: 1.4rem;
+    animation: fall linear infinite;
+    pointer-events: none; z-index: 1; opacity: 0.8;
+  }
+  @keyframes fall {
+    0% { transform: translateY(-40px) rotate(0deg) translateX(0); opacity: 0; }
+    10% { opacity: 0.9; }
+    90% { opacity: 0.7; }
+    100% { transform: translateY(110vh) rotate(720deg) translateX(60px); opacity: 0; }
+  }
+
+  /* ─── PAGES ─── */
+  .page {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 60px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.9s ease, transform 0.9s ease;
+  transform: translateY(30px);
+  overflow-y: auto;
+}
+  .page.active {
+    opacity: 1; pointer-events: all; transform: translateY(0);
+  }
+  .page.exit {
+    opacity: 0; transform: translateY(-30px);
+  }
+
+  /* ─── GLASS CARD ─── */
+  .card {
+    margin-top: 20px;
+    margin-bottom: 40px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,107,157,0.3);
+    border-radius: 2rem;
+    backdrop-filter: blur(18px);
+    padding: 2.5rem 2rem;
+    max-width: 560px; width: 100%;
+    box-shadow: 0 0 60px rgba(255,107,157,0.15), 0 0 120px rgba(199,125,255,0.08);
+    text-align: center;
+  }
+
+  /* ─── TYPOGRAPHY ─── */
+  .heading {
+    font-family: 'Dancing Script', cursive;
+    color: var(--blush);
+    line-height: 1.2;
+  }
+  h1.heading { font-size: clamp(2.2rem, 7vw, 3.6rem); }
+  h2.heading { font-size: clamp(1.6rem, 5vw, 2.6rem); }
+  .subtext {
+    font-family: 'Lora', serif;
+    color: rgba(255,220,230,0.85);
+    font-size: clamp(0.85rem, 2.5vw, 1rem);
+    line-height: 1.9;
+    margin-top: 1rem;
+  }
+  .shayri-block {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: #ffd6e7;
+    font-size: clamp(1rem, 3vw, 1.25rem);
+    line-height: 2.1;
+    margin: 1.2rem 0;
+    border-left: 3px solid var(--rose);
+    padding-left: 1.2rem;
+    text-align: left;
+  }
+  .shayri-attr {
+    font-family: 'Dancing Script', cursive;
+    color: var(--blush);
+    font-size: 1rem;
+    margin-top: 0.4rem;
+    text-align: right;
+  }
+
+  /* ─── GIF ─── */
+  .gif-wrap {
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: 1.2rem auto;
+    border: 3px solid var(--rose);
+    box-shadow: 0 0 30px var(--pink-glow), 0 0 70px rgba(255,107,157,0.15);
+    animation: heartbeat 2.4s ease-in-out infinite;
+  }
+  .gif-wrap img { width: 100%; height: 100%; object-fit: cover; }
+  @keyframes heartbeat {
+    0%,100% { transform: scale(1); box-shadow: 0 0 30px var(--pink-glow); }
+    50% { transform: scale(1.07); box-shadow: 0 0 55px rgba(255,107,157,0.55); }
+  }
+
+  /* ─── BUTTONS ─── */
+  .btn {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.3rem;
+    padding: 0.75rem 2.2rem;
+    border-radius: 3rem;
+    border: none; cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-top: 1.5rem;
+    letter-spacing: 0.5px;
+  }
+  .btn-rose {
+    background: linear-gradient(135deg, #ff6b9d, #c0005a);
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(192,0,90,0.4);
+  }
+  .btn-rose:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 8px 30px rgba(192,0,90,0.55); }
+
+  /* ─── PAGE 3 LOVE QUESTION ─── */
+  .love-btns { display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem; }
+  #btn-yes {
+    background: linear-gradient(135deg, #ff6b9d, #c0005a);
+    color: #fff; font-family: 'Dancing Script', cursive;
+    font-size: 1.4rem; padding: 0.75rem 2.5rem;
+    border-radius: 3rem; border: none; cursor: pointer;
+    box-shadow: 0 4px 20px rgba(192,0,90,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  #btn-yes:hover { transform: scale(1.08); box-shadow: 0 8px 30px rgba(192,0,90,0.6); }
+  #btn-no {
+    background: rgba(255,255,255,0.1);
+    color: var(--blush); font-family: 'Dancing Script', cursive;
+    font-size: 1.4rem; padding: 0.75rem 2.5rem;
+    border-radius: 3rem; border: 1px solid var(--rose);
+    cursor: pointer;
+    position: fixed;
+    z-index: 999;
+    transition: left 0.15s cubic-bezier(.17,.67,.47,1.4), top 0.15s cubic-bezier(.17,.67,.47,1.4);
+  }
+
+  /* ─── PAGE 4 ─── */
+  #page4 { overflow: hidden; }
+  .iloveyou-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2.4rem, 9vw, 5rem);
+    background: linear-gradient(135deg, #ffb3cc, #ff6b9d, #f9c74f, #c77dff);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 3s linear infinite;
+    background-size: 300% 300%;
+    line-height: 1.3;
+  }
+  @keyframes shimmer {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  .hearts-burst { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
+  .burst-heart {
+    position: absolute; font-size: 1.8rem;
+    animation: burstUp var(--d2) ease-out forwards;
+    opacity: 0;
+  }
+  @keyframes burstUp {
+    0% { opacity: 1; transform: translateY(0) scale(0.5) rotate(var(--r)); }
+    100% { opacity: 0; transform: translateY(-80vh) scale(1.5) rotate(calc(var(--r) + 180deg)); }
+  }
+
+  /* ─── NAV DOTS ─── */
+  #nav-dots {
+    position: fixed; bottom: 1.2rem; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 0.6rem; z-index: 100;
+  }
+  .dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: rgba(255,107,157,0.35);
+    border: 1px solid var(--rose);
+    cursor: pointer; transition: all 0.3s;
+  }
+  .dot.on { background: var(--rose); transform: scale(1.4); }
+
+  /* ─── FLOATING HEARTS DECO ─── */
+  .float-heart {
+    position: absolute; font-size: 1.2rem;
+    animation: floatUp 4s ease-in-out infinite;
+    opacity: 0;
+  }
+  @keyframes floatUp {
+    0% { opacity: 0; transform: translateY(0) scale(0.8); }
+    30% { opacity: 0.7; }
+    100% { opacity: 0; transform: translateY(-120px) scale(1.3); }
+  }
+
+  .divider {
+    width: 60%; height: 1px;
+    background: linear-gradient(to right, transparent, var(--rose), transparent);
+    margin: 1.2rem auto;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 480px) {
+    .card { padding: 1.8rem 1.2rem; border-radius: 1.5rem; }
+    .gif-wrap { width: 140px; height: 140px; }
+  }
+</style>
+</head>
+<body>
+  <audio id="bgMusic" loop preload="auto">
+    <source src="audio5.mpeg" type="audio/mpeg">
+  </audio>
+
+<!-- Starfield -->
+<div id="starfield"></div>
+
+<!-- Petals -->
+<div id="petals"></div>
+
+<!-- Hearts Burst (page 4) -->
+<div class="hearts-burst" id="heartsBurst" style="display:none"></div>
+
+<!-- ══════════════ PAGE 1 ══════════════ -->
+<div class="page active" id="page1">
+  <div class="card" style="position:relative">
+    <!-- floating hearts deco -->
+    <span class="float-heart" style="left:10%;top:80%;--d:0s">💗</span>
+    <span class="float-heart" style="left:80%;top:75%;--d:1.5s;animation-delay:1.5s">🌸</span>
+    <span class="float-heart" style="left:50%;top:90%;--d:0.8s;animation-delay:0.8s">💕</span>
+
+    <div class="gif-wrap">
+      <img src="https://media.tenor.com/images/f8a6dbf36a7c31a6b1e2c3b6d2c8b2a5/tenor.gif"
+           onerror="this.src='https://media.giphy.com/media/3o7abKhOpu0NwenH3O/giphy.gif'"
+           alt="cute dreamy gif" />
+    </div>
+
+    <h1 class="heading">Hey Cutie 🌸</h1>
+
+    <div class="divider"></div>
+
+    <p class="subtext">
+      Here is your message,&nbsp;my queen —<br/>
+      written with every heartbeat,<br/>
+      sealed with every star in the sky ✨<br/>
+      Just for you, always for you.
+    </p>
+
+  <button class="btn btn-rose" onclick="playMusic(); goTo(2)">
+    Open My Heart 💌
+  </button>
+  </div>
+</div>
+
+<!-- ══════════════ PAGE 2 ══════════════ -->
+<div class="page" id="page2">
+  <div class="card">
+    <h2 class="heading">For My Cherry 💗🥰🤗</h2>
+    <div class="divider"></div>
+
+    <div class="shayri-block">
+        Tu mile 🫂toh zindagi haseen lagti hai🥰,<br/>
+        tu door ho toh kami si lagti hai☹️—<br/>
+        Tere saath hoon toh duniya🌏 meri,<br/>
+        warna har khushi😃 adhuri lagti hai🥲.
+        <div class="shayri-attr">— Only you 💞</div>
+    </div>
+
+    <div class="shayri-block">
+      Chand🌕sitaaron🌟se teri baat karoon😉,<br/>
+      har lamhe mein tujhe yaad😮‍💨karoon —<br/>
+      Tu mere dil💘ki dhadkan hai🫶,<br/>
+      har saans mein tujhe mehsoos karoon🤗.
+      <div class="shayri-attr">— Dil se ❤️</div>
+    </div>
+
+    <div class="shayri-block">
+      Mohabbat 💖tujhse karna meri aadat ban gayi,<br/>
+      teri yaad🤔meri har raat 🌉ki ibaadat ban gayi —<br/>
+      Jo teri muskaan dekhi ek baar😋,<br/>
+      meri duniya🌏 teri chahat ban gayi😮‍💨.
+      <div class="shayri-attr">— Teri khushi, meri duniya 🌸</div>
+    </div>
+
+    <div class="shayri-block">
+    Teri muskaan 😃meri pehchaan hai,<br/>
+    tu hi meri sabse badi jaan hai😩 —<br/>
+    Tere bina adhura 🥲hoon main,<br/>
+    tu hi meri duniya meri shaan hai.🤗
+    <div class="shayri-attr">— Always yours 💖</div>
+    </div>
+
+    <div class="shayri-block">
+    Har pal tujhe sochta hoon💓,<br/>
+    har pal tujhe chahta hoon😍 —<br/>
+    Tu paas ho ya door ho🫡,<br/>
+    dil se tujhe hi bulata hoon.🥰
+    <div class="shayri-attr">— Forever ❤️</div>
+    </div>
+
+    <div class="shayri-block">
+    Teri aankhon🫢 mein jo nasha hai🫡,<br/>
+    usme hi mera jahaan basa hai🌕 <br/>
+    Tu saath ho toh sab kuch hai🙂‍↔️,<br/>
+    warna dil tanha tanha hai😩.
+    <div class="shayri-attr">— My Queen 👑</div>
+    </div>
+
+    <div class="shayri-block">
+    Rab se sirf ek dua hai🫶,<br/>
+    tu har janam mein meri ho🤭 <br/>
+    Main har baar tujhe chahoon😋,<br/>
+    aur tu har baar meri ho💖.
+    <div class="shayri-attr">— Always 💫</div>
+    </div>
+
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:1.4rem">
+      <button class="btn" style="background:rgba(255,255,255,0.07);color:var(--blush);border:1px solid var(--rose);font-family:'Dancing Script',cursive;font-size:1.1rem;padding:0.6rem 1.5rem;border-radius:3rem;cursor:pointer" onclick="goTo(1)">← Back</button>
+      <button class="btn btn-rose" onclick="goTo(3)">Next 💫</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ PAGE 3 ══════════════ -->
+<div class="page" id="page3">
+  <div class="card">
+    <h2 class="heading" style="font-size:clamp(1.8rem,6vw,3rem)">Will You Love Me? 🥺</h2>
+    <div class="divider"></div>
+    <p class="subtext" style="margin-bottom:0.5rem">
+      My heart is waiting, my queen —<br/>
+      one word from you and the whole<br/>
+      universe blooms 🌸
+    </p>
+    <div class="love-btns" id="loveBtns">
+      <button id="btn-yes" onclick="goToYes()">Yes 💖</button>
+    </div>
+  </div>
+</div>
+<!-- No button lives freely on screen, not inside any card -->
+<button id="btn-no" onclick="runAway()">No 🙈</button>
+
+<!-- ══════════════ PAGE 4 ══════════════ -->
+<div class="page" id="page4">
+  <div class="card">
+    <div style="font-size:3rem;margin-bottom:0.5rem;animation:heartbeat 1.2s ease-in-out infinite">💝</div>
+    <div class="iloveyou-text">I Love You,<br/>Cherry! 💕</div>
+    <div class="divider"></div>
+    <p class="subtext">
+      You said yes and my world became<br/>
+      the most beautiful poem ever written —<br/>
+      Tu hi meri duniya, tu hi meri jaan,<br/>
+      Tujhse hi hai meri har muskaan 🌹
+    </p>
+    <p class="subtext" style="margin-top:0.8rem;font-family:'Dancing Script',cursive;font-size:1.15rem;color:var(--blush)">
+      Forever yours, always &amp; always 💫
+    </p>
+  </div>
+</div>
+
+<!-- Nav Dots -->
+<div id="nav-dots">
+  <div class="dot on" onclick="goTo(1)"></div>
+  <div class="dot" onclick="goTo(2)"></div>
+  <div class="dot" onclick="goTo(3)"></div>
+  <div class="dot" onclick="goTo(4)" id="dot4" style="display:none"></div>
+</div>
+
+<script>
+/* ── Starfield ── */
+// Hide No button initially (only show on page 3)
+document.getElementById('btn-no').style.display = 'none';
+// Also escape on mouseover (not just click)
+document.getElementById('btn-no').addEventListener('mouseover', runAway);
+const sf = document.getElementById('starfield');
+for (let i = 0; i < 160; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  const sz = Math.random() * 2.5 + 0.5;
+  s.style.cssText = `
+    width:${sz}px;height:${sz}px;
+    top:${Math.random()*100}%;left:${Math.random()*100}%;
+    --d:${(Math.random()*3+1.5).toFixed(1)}s;
+    animation-delay:${(Math.random()*4).toFixed(1)}s;
+  `;
+  sf.appendChild(s);
+}
+
+/* ── Petals ── */
+const petalEmoji = ['🌸','🌺','🌷','💮','🏵️','✿'];
+for (let i = 0; i < 14; i++) {
+  const p = document.createElement('div');
+  p.className = 'petal';
+  p.textContent = petalEmoji[Math.floor(Math.random()*petalEmoji.length)];
+  p.style.cssText = `
+    left:${Math.random()*100}%;
+    animation-duration:${(Math.random()*8+7).toFixed(1)}s;
+    animation-delay:${(Math.random()*10).toFixed(1)}s;
+    font-size:${(Math.random()*1+0.9).toFixed(1)}rem;
+  `;
+  document.getElementById('petals').appendChild(p);
+}
+
+/* ── Page navigation ── */
+let current = 1;
+function goTo(n) {
+  const cur = document.getElementById('page' + current);
+  const nxt = document.getElementById('page' + n);
+  if (!nxt) return;
+  cur.classList.add('exit');
+  setTimeout(() => { cur.classList.remove('active','exit'); }, 600);
+  nxt.classList.add('active');
+  current = n;
+  // update dots
+  document.querySelectorAll('.dot').forEach((d,i) => d.classList.toggle('on', i+1===n));
+  // Show No button only on page 3
+  const noBtn = document.getElementById('btn-no');
+  if (n === 3) {
+    // Place it near the yes button initially
+    noBtn.style.display = 'block';
+    const vw = window.innerWidth, vh = window.innerHeight;
+    noBtn.style.left = (vw/2 + 80) + 'px';
+    noBtn.style.top  = (vh/2 + 80) + 'px';
+  } else {
+    noBtn.style.display = 'none';
+  }
+}
+
+/* ── Yes button ── */
+function goToYes() {
+  document.getElementById('dot4').style.display = 'block';
+  goTo(4);
+  launchHearts();
+}
+
+/* ── No button runs away across full screen ── */
+function runAway() {
+  const btn = document.getElementById('btn-no');
+  const bw = btn.offsetWidth, bh = btn.offsetHeight;
+  const vw = window.innerWidth, vh = window.innerHeight;
+  const maxX = vw - bw - 10;
+  const maxY = vh - bh - 10;
+  let rx, ry;
+  // Keep trying until position is away from current pos
+  const cx = parseInt(btn.style.left) || vw/2;
+  const cy = parseInt(btn.style.top)  || vh/2;
+  do {
+    rx = Math.random() * maxX + 5;
+    ry = Math.random() * maxY + 5;
+  } while (Math.abs(rx - cx) < 80 && Math.abs(ry - cy) < 80);
+  btn.style.left = rx + 'px';
+  btn.style.top  = ry + 'px';
+}
+
+/* ── Hearts burst on page 4 ── */
+function launchHearts() {
+  const burst = document.getElementById('heartsBurst');
+  burst.style.display = 'block';
+  const emojis = ['💖','💗','💕','💓','🌹','✨','💫','🌸','❤️','💝'];
+  for (let i = 0; i < 35; i++) {
+    const h = document.createElement('div');
+    h.className = 'burst-heart';
+    h.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    h.style.cssText = `
+      left:${Math.random()*100}%;
+      top:${60 + Math.random()*30}%;
+      --r:${(Math.random()*60-30).toFixed(0)}deg;
+      --d2:${(Math.random()*2+1.5).toFixed(1)}s;
+      animation-delay:${(Math.random()*2).toFixed(1)}s;
+    `;
+    burst.appendChild(h);
+    setTimeout(() => h.remove(), 5000);
+  }
+  // Repeat a few times for sustained effect
+  let count = 0;
+  const iv = setInterval(() => {
+    if (++count > 5 || current !== 4) { clearInterval(iv); return; }
+    for (let i = 0; i < 15; i++) {
+      const h = document.createElement('div');
+      h.className = 'burst-heart';
+      h.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      h.style.cssText = `
+        left:${Math.random()*100}%;
+        top:${50 + Math.random()*40}%;
+        --r:${(Math.random()*60-30).toFixed(0)}deg;
+        --d2:${(Math.random()*2+1.5).toFixed(1)}s;
+        animation-delay:${(Math.random()*1).toFixed(1)}s;
+      `;
+      burst.appendChild(h);
+      setTimeout(() => h.remove(), 4000);
+    }
+  }, 2500);
+}
+/* ── Play music on first touch / click ── */
+const music = document.getElementById("bgMusic");
+
+function playMusic() {
+  if (music.paused) {
+    music.currentTime = 0;
+    music.play().catch(err => console.log(err));
+  }
+}
+</script>
+</body>
+</html>
